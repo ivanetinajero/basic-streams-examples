@@ -7,6 +7,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 import dev.ivantd.app.dto.Persona;
 
 public class Ejemplo03 {
@@ -82,9 +83,9 @@ public class Ejemplo03 {
 
    private static List<String> leerArchivo() {      
       try {
-         // 🟢 LEER EL ARCHIVO A UN LIST
-         List<String> lineas = Files.readAllLines(Paths.get(filePath));
-         log("✅ Archivo leído exitosamente");      
+         // 🟢 LEER EL ARCHIVO CON STREAM Y CONVERTIR A LIST
+         List<String> lineas = Files.lines(Paths.get(filePath)).collect(Collectors.toList());
+         log("✅ Archivo leído exitosamente con Files.lines()");      
          return lineas;
       } catch (IOException e) {
          log("❌ Error al leer archivo: " + e.getMessage());
